@@ -1,6 +1,6 @@
 # Raw Engine Wiki
  
-Raw Engine is a small 3D renderer written in C++20 with OpenGL. This is a code sample, and the Wiki explains the thinking behind it: what each class does, why it is built the way it is, which other options I rejected, and what the trade-offs are.
+Raw Engine is a small 3D renderer written in C++20 with OpenGL. This is a code sample, and the Wiki explains the thinking behind it: what each class does, why it is built the way it is, which other options I considered, and what the trade-offs are.
  
 You do not need to know OpenGL. Each page explains the few words it uses.
  
@@ -17,7 +17,7 @@ You do not need to know OpenGL. Each page explains the few words it uses.
 Each class does one job and hides how it does it:
  
 1. **Ownership:** an object that gets a resource is the one that gives it back.
-2. **Encapsulation:** callers say what they want (`setMat4("mvpMatrix", ...)`) and never touch handles or slot numbers.
+2. **Encapsulation:** callers say what they want and never touch handles or slot numbers.
 3. **Clear interfaces:** a class does not know about things outside its job. The Camera does not know about the keyboard.
 The source code and build instructions are in the [repository](https://github.com/HangyBoi/rendering-engine).
  
