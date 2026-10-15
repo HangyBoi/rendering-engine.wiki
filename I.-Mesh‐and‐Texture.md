@@ -6,6 +6,7 @@ Back to the [repository](https://github.com/HangyBoi/rendering-engine) | Next: [
  
 - A **Mesh** holds the data of a 3D shape (points and triangles) and the three buffers on the graphics card (GPU) that store it.
 - A **Texture** loads an image file and stores it on the GPU, so a shape can be painted with it.
+
 Both classes own something that lives on the GPU. Owning it means they are responsible for giving it back.
  
 ## The problem: handles are tickets
@@ -16,6 +17,7 @@ Two things can go wrong:
  
 - **Forgetting to hand it back.** The GPU memory is never freed (a leak).
 - **Two objects holding the same ticket.** Both hand it back, and the second one deletes something that may already belong to someone else, because OpenGL reuses numbers.
+
 The second one is easy to cause by accident. In C++ a copy is made silently, and a copy of a `Mesh` holds the same numbers as the original.
  
 <img src="https://raw.githubusercontent.com/HangyBoi/rendering-engine/main/docs/images/copy_vs_move.png" width="980" alt="A copy gives two objects the same handle, so both delete the same buffer. A move hands the handle over and leaves the old object with handle 0.">
