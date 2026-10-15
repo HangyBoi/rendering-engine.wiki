@@ -8,6 +8,7 @@ A **Camera** answers two questions for the shaders, and each answer is a matrix 
  
 - **View matrix:** where am I and where am I looking?
 - **Projection matrix:** how wide is my lens, and what shape is the window?
+
 The class keeps a position and two angles, and turns them into those two matrices. It also has simple fly controls: move forward, sideways and up, and turn.
  
 <img src="https://raw.githubusercontent.com/HangyBoi/rendering-engine/main/docs/images/camera_flow.png" width="980" alt="Keyboard and mouse go to main.cpp, which calls the Camera. The Camera gives view and projection matrices to the shader.">
@@ -22,6 +23,7 @@ I store **two angles** instead of a direction:
  
 - **yaw:** turning left and right,
 - **pitch:** looking up and down.
+
 From the angles I work out `front` (the direction I look in) and `right` (my right-hand side):
  
 ```cpp
